@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colombo Americano Cali - Fundamental Plus 3 - Class 12</title>
+    <style>
+        /* =========================================
+           DESIGN TOKEN SYSTEM
+           ========================================= */
+        :root {
+            --color-primary: #1E3A8A;
+            --color-primary-hover: #1E40AF;
+            --color-secondary: #047857;
+            --color-accent: #D97706;
+            --color-bg-base: #F3F4F6;
+            --color-bg-surface: #FFFFFF;
+            --color-text-main: #1F2937;
+            --color-text-muted: #4B5563;
+            --color-border: #E5E7EB;
+            --color-success: #10B981;
+            --color-error: #EF4444;
+            
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --font-size-xl: 1.5rem;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-main); background-color: var(--color-bg-base); color: var(--color-text-main); line-height: 1.6; }
+
+        .app-container { max-width: 1200px; margin: 0 auto; padding: var(--spacing-md); }
+
+        .header-main { background-color: var(--color-primary); color: var(--color-bg-surface); padding: var(--spacing-lg); border-radius: var(--radius-lg); margin-bottom: var(--spacing-md); box-shadow: var(--shadow-md); }
+        .header-title { font-size: var(--font-size-xl); font-weight: 700; margin-bottom: var(--spacing-xs); }
+        .header-subtitle { font-size: var(--font-size-lg); opacity: 0.9; }
+        
+        .bridge-text { background-color: #E0E7FF; border-left: 4px solid var(--color-primary); padding: var(--spacing-md); margin-bottom: var(--spacing-md); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
+
+        .tab-nav { display: flex; gap: var(--spacing-xs); margin-bottom: var(--spacing-md); overflow-x: auto; padding-bottom: var(--spacing-xs); }
+        .tab-btn { background-color: var(--color-border); color: var(--color-text-main); border: none; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-md); font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+        .tab-btn:hover { background-color: #D1D5DB; }
+        .tab-btn.active { background-color: var(--color-primary); color: var(--color-bg-surface); }
+
+        .tab-content { display: none; background-color: var(--color-bg-surface); padding: var(--spacing-lg); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-title { color: var(--color-primary); margin-bottom: var(--spacing-md); border-bottom: 2px solid var(--color-border); padding-bottom: var(--spacing-xs); }
+
+        .btn-action { background-color: var(--color-secondary); color: var(--color-bg-surface); border: none; padding: var(--spacing-sm) var(--spacing-lg); border-radius: var(--radius-md); font-weight: bold; cursor: pointer; margin-top: var(--spacing-sm); }
+        .btn-action:hover { background-color: #065F46; }
+        
+        .select-input { padding: var(--spacing-xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: inherit; }
+
+        /* Randomizer Styles */
+        .randomizer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-md); }
+        .slot-machine { background-color: #FEF3C7; border: 2px solid var(--color-accent); border-radius: var(--radius-md); padding: var(--spacing-md); text-align: center; }
+        .slot-title { font-weight: bold; color: var(--color-accent); margin-bottom: var(--spacing-xs); text-transform: uppercase; font-size: var(--font-size-sm); }
+        .slot-result { font-size: var(--font-size-lg); font-weight: bold; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+
+        /* Future Forms Timeline */
+        .timeline-box { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+        .timeline-card { flex: 1; min-width: 200px; padding: var(--spacing-md); border-radius: var(--radius-md); color: white; }
+        .t-will { background-color: #8B5CF6; }
+        .t-going { background-color: #3B82F6; }
+        .t-prescont { background-color: #10B981; }
+        .t-simple { background-color: #F59E0B; }
+
+        /* Quiz Grid */
+        .quiz-grid { display: grid; grid-template-columns: 1fr; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+        .quiz-item { background: var(--color-bg-base); padding: var(--spacing-sm); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; }
+        
+        .feedback { font-weight: bold; margin-left: var(--spacing-sm); }
+        .correct { color: var(--color-success); }
+        .incorrect { color: var(--color-error); }
+
+        /* Sample Presentation Box */
+        .sample-box { background-color: #F0FDF4; border-left: 4px solid var(--color-success); padding: var(--spacing-md); margin-top: var(--spacing-md); }
+        
+        /* Downsizing Checkboxes */
+        .downsize-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--spacing-xs); margin: var(--spacing-md) 0; }
+        .downsize-item { background: var(--color-bg-base); padding: var(--spacing-xs); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header class="header-main">
+        <div class="header-title">Colombo Americano Cali</div>
+        <div class="header-subtitle">Fundamental Plus 3 - Class 12: Urban Survival & Blueprinting</div>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="openTab('tab-warmup')">1. Warm-Up Games</button>
+        <button class="tab-btn" onclick="openTab('tab-grammar')">2. Grammar Core</button>
+        <button class="tab-btn" onclick="openTab('tab-speaking')">3. The Blueprint Project</button>
+        <button class="tab-btn" onclick="openTab('tab-survival')">4. Urban Survival Game</button>
+    </nav>
+
+    <main>
+        <!-- TAB 1: WARM-UP -->
+        <section id="tab-warmup" class="tab-content active">
+            <h2 class="section-title">🎲 Warm-Up: Real Estate & Architecture</h2>
+            
+            <div class="bridge-text">Let's see how much you remember from yesterday's real estate vocabulary before we start building!</div>
+
+            <h3>Part 1: Real Estate Rush</h3>
+            <p>Match the word to the adult reality!</p>
+            <div class="quiz-grid" style="margin-top: 1rem;">
+                <div class="quiz-item">
+                    <span>1. The person who owns the apartment and collects your money:</span>
+                    <select class="select-input" id="v1"><option value="">--choose--</option><option value="tenant">Tenant</option><option value="landlord">Landlord</option><option value="mortgage">Mortgage</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>2. A building that won't easily collapse is:</span>
+                    <select class="select-input" id="v2"><option value="">--choose--</option><option value="sturdy">Sturdy</option><option value="spacious">Spacious</option><option value="low-cost">Low-cost</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>3. When you have enough money to buy something, you can:</span>
+                    <select class="select-input" id="v3"><option value="">--choose--</option><option value="afford">Afford it</option><option value="rent">Rent it</option><option value="lease">Lease it</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>4. Water, electricity, and internet bills are called:</span>
+                    <select class="select-input" id="v4"><option value="">--choose--</option><option value="amenities">Amenities</option><option value="blueprints">Blueprints</option><option value="utilities">Utilities</option></select>
+                </div>
+            </div>
+            <button class="btn-action" onclick="checkVocab()">Check Vocab</button>
+            <span id="vocab-feedback" class="feedback"></span>
+
+            <hr style="margin: 2rem 0; border: 1px solid var(--color-border);">
+
+            <h3>Part 2: The Crazy Architect Randomizer</h3>
+            <p>Click the button to generate a wild housing concept. How would you make this work?</p>
+            
+            <div class="randomizer-grid">
+                <div class="slot-machine">
+                    <div class="slot-title">Target Resident</div>
+                    <div class="slot-result" id="slot-resident">---</div>
+                </div>
+                <div class="slot-machine">
+                    <div class="slot-title">Material</div>
+                    <div class="slot-result" id="slot-material">---</div>
+                </div>
+                <div class="slot-machine">
+                    <div class="slot-title">Style</div>
+                    <div class="slot-result" id="slot-style">---</div>
+                </div>
+                <div class="slot-machine">
+                    <div class="slot-title">Special Feature</div>
+                    <div class="slot-result" id="slot-feature">---</div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn-action" onclick="spinArchitect()" style="font-size: 1.2rem; padding: 1rem 2rem;">🎰 SPIN THE BLUEPRINT 🎰</button>
+            </div>
+        </section>
+
+        <!-- TAB 2: GRAMMAR -->
+        <section id="tab-grammar" class="tab-content">
+            <h2 class="section-title">⚙️ Grammar: The 4 Future Forms</h2>
+            
+            <div class="timeline-box">
+                <div class="timeline-card t-will">
+                    <h3>🔮 Will</h3>
+                    <p>Predictions, guesses, or instant decisions.</p>
+                    <p><em>"Houses will be smaller in 2050."</em></p>
+                </div>
+                <div class="timeline-card t-going">
+                    <h3>📝 Going To</h3>
+                    <p>Intentions and personal plans.</p>
+                    <p><em>"I am going to save money for a house."</em></p>
+                </div>
+                <div class="timeline-card t-prescont">
+                    <h3>🤝 Present Continuous</h3>
+                    <p>Fixed arrangements with other people.</p>
+                    <p><em>"I am meeting the landlord tomorrow."</em></p>
+                </div>
+                <div class="timeline-card t-simple">
+                    <h3>🗓️ Simple Present</h3>
+                    <p>Schedules, timetables, set dates.</p>
+                    <p><em>"The moving truck arrives at 8 AM."</em></p>
+                </div>
+            </div>
+
+            <h3>The 20-Question Challenge</h3>
+            <p>Identify the correct future form based on the context of the sentence.</p>
+            <div id="grammar-container" class="quiz-grid">
+                <!-- Populated by JS -->
+            </div>
+            <button class="btn-action" onclick="checkGrammar()">Submit Grammar</button>
+            <span id="grammar-feedback" class="feedback"></span>
+
+            <h3 style="margin-top: 2rem;">Integrated Dialogue: Moving Day</h3>
+            <div style="background: var(--color-bg-base); padding: 1rem; border-radius: 8px; line-height: 2.5;">
+                <strong>A:</strong> What time <select class="select-input" id="d1"><option value="">--choose--</option><option value="does">does</option><option value="is">is</option></select> the moving truck arrive tomorrow?<br>
+                <strong>B:</strong> It <select class="select-input" id="d2"><option value="">--choose--</option><option value="comes">comes</option><option value="will come">will come</option></select> at exactly 9:00 AM according to the schedule.<br>
+                <strong>A:</strong> Great. I <select class="select-input" id="d3"><option value="">--choose--</option><option value="am going to">am going to</option><option value="will">will</option></select> pack the kitchen boxes tonight. That's my plan.<br>
+                <strong>B:</strong> Watch out! That box is completely full, it <select class="select-input" id="d4"><option value="">--choose--</option><option value="is going to">is going to</option><option value="will">will</option></select> break!<br>
+                <strong>A:</strong> You're right. I <select class="select-input" id="d5"><option value="">--choose--</option><option value="will take">will take</option><option value="am taking">am taking</option></select> some books out right now. By the way, <select class="select-input" id="d6"><option value="">--choose--</option><option value="are we meeting">are we meeting</option><option value="do we meet">do we meet</option></select> the landlord to sign the lease tomorrow afternoon?<br>
+                <strong>B:</strong> Yes, we have an appointment. I <select class="select-input" id="d7"><option value="">--choose--</option><option value="think">think</option><option value="am thinking">am thinking</option></select> the new apartment <select class="select-input" id="d8"><option value="">--choose--</option><option value="will be">will be</option><option value="is being">is being</option></select> much better than this one.<br>
+                <strong>A:</strong> I agree. We <select class="select-input" id="d9"><option value="">--choose--</option><option value="are going to">are going to</option><option value="will">will</option></select> decorate it perfectly. Oh no, the phone is ringing.<br>
+                <strong>B:</strong> Don't worry, I <select class="select-input" id="d10"><option value="">--choose--</option><option value="will answer">will answer</option><option value="answer">answer</option></select> it!
+            </div>
+            <button class="btn-action" onclick="checkDialogue()">Check Dialogue</button>
+            <span id="dialogue-feedback" class="feedback"></span>
+        </section>
+
+        <!-- TAB 3: SPEAKING -->
+        <section id="tab-speaking" class="tab-content">
+            <h2 class="section-title">🏙️ The Rebuilding Blueprint (Group Project)</h2>
+            
+            <div class="bridge-text">Now it is time to put your urban planning skills to the test. Let's finish the projects we started!</div>
+
+            <p><strong>Your Mission:</strong> Your group has been hired by the local government to design a safe, affordable residential complex for families affected by the recent earthquake. Prepare a 2-minute pitch for the City Council.</p>
+            
+            <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                <li><strong>Housing Style:</strong> Micro-units? Half-houses? Traditional apartments?</li>
+                <li><strong>Safety:</strong> What sturdy materials will you use?</li>
+                <li><strong>Amenities:</strong> What shared spaces will help the community?</li>
+                <li><strong>Grammar Requirement:</strong> You MUST use at least 3 different Future Forms in your pitch!</li>
+            </ul>
+
+            <details style="background: #F8FAFC; padding: 1rem; border-radius: 8px; border: 1px solid var(--color-border); cursor: pointer;">
+                <summary style="font-weight: bold; color: var(--color-primary);">📄 Click to view the "Hope Valley" Sample Presentation</summary>
+                <div class="sample-box">
+                    <p><strong>Speaker 1:</strong> "Good morning, City Council. We realized families need something safe and affordable. Because of this, we <strong>are going to build</strong> a complex of sturdy micro-units. Construction <strong>starts</strong> on December 1st."</p>
+                    <p><strong>Speaker 2:</strong> "Safety is our priority. We <strong>will use</strong> reinforced concrete. We believe this new architecture <strong>will withstand</strong> future earthquakes. The units help people easily downsize."</p>
+                    <p><strong>Speaker 3:</strong> "Next Tuesday, we <strong>are meeting</strong> with the government to sign the lease agreements. What do you think about our blueprint?"</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- TAB 4: URBAN SURVIVAL -->
+        <section id="tab-survival" class="tab-content">
+            <h2 class="section-title">🏕️ The Urban Survival Challenge</h2>
+            
+            <div class="bridge-text">If you finish your blueprint early, see if you can survive these three urban challenges!</div>
+
+            <h3>Level 1: The Ultimate Downsize</h3>
+            <p>You are moving into a 200 square foot micro-unit. You can only bring <strong>5</strong> of these items. Discuss with your partner and select them!</p>
+            <div class="downsize-grid" id="downsize-container">
+                <!-- Checkboxes populated by JS -->
+            </div>
+            <p id="downsize-counter" style="font-weight: bold; color: var(--color-accent);">Items selected: 0 / 5</p>
+
+            <hr style="margin: 2rem 0; border: 1px solid var(--color-border);">
+
+            <h3>Level 2: The Fortune Teller's Grammar</h3>
+            <p>Fix the Fortune Teller's terrible grammar. (Hint: She mixes up plans vs. predictions!)</p>
+            <div class="quiz-grid">
+                <div class="quiz-item">
+                    <span>1. "I am seeing that you are winning the lottery next year!"</span>
+                    <select class="select-input" id="ft1"><option value="">--fix--</option><option value="will win">will win (Prediction)</option><option value="win">win</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>2. "The planets are aligning, so tomorrow the sun is rising at 6 AM."</span>
+                    <select class="select-input" id="ft2"><option value="">--fix--</option><option value="will rise">will rise</option><option value="rises">rises (Schedule)</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>3. "I decided yesterday! I will buy a crystal ball tomorrow."</span>
+                    <select class="select-input" id="ft3"><option value="">--fix--</option><option value="am going to buy">am going to buy (Intention)</option><option value="am buying">am buying</option></select>
+                </div>
+                <div class="quiz-item">
+                    <span>4. "I have a meeting with ghosts tonight. We will meet at midnight."</span>
+                    <select class="select-input" id="ft4"><option value="">--fix--</option><option value="are meeting">are meeting (Arrangement)</option><option value="meet">meet</option></select>
+                </div>
+            </div>
+
+            <hr style="margin: 2rem 0; border: 1px solid var(--color-border);">
+
+            <h3>Level 3: The Terrible House Pitch</h3>
+            <p><strong>Roleplay:</strong> Student A is a sleazy real estate agent trying to rent out a terrible, falling-down apartment. Student B is a suspicious renter. Use this phrasebook to lie (or discover the truth)!</p>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <div style="flex: 1; background: #FEF2F2; padding: 1rem; border-radius: 8px;">
+                    <h4 style="color: #B91C1C;">Sleazy Salesman Phrasebook</h4>
+                    <ul style="margin-left: 1.5rem; font-size: 0.9rem;">
+                        <li>"It's not small, it's <em>cozy</em>!"</li>
+                        <li>"That's not a hole in the roof, it's a <em>skylight</em>!"</li>
+                        <li>"The landlord? Oh, he <em>is traveling</em> right now."</li>
+                        <li>"You <em>will love</em> the natural ventilation!"</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; background: #EFF6FF; padding: 1rem; border-radius: 8px;">
+                    <h4 style="color: #1D4ED8;">Suspicious Tenant Phrasebook</h4>
+                    <ul style="margin-left: 1.5rem; font-size: 0.9rem;">
+                        <li>"Are you sure the foundation is sturdy?"</li>
+                        <li>"I think this ceiling <em>is going to collapse</em>."</li>
+                        <li>"When exactly <em>does</em> the water turn on?"</li>
+                        <li>"I definitely can't afford this."</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    // Tab Logic
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Warm-up 1: Vocab Check
+    function checkVocab() {
+        let score = 0;
+        if(document.getElementById('v1').value === 'landlord') score++;
+        if(document.getElementById('v2').value === 'sturdy') score++;
+        if(document.getElementById('v3').value === 'afford') score++;
+        if(document.getElementById('v4').value === 'utilities') score++;
+        
+        const fb = document.getElementById('vocab-feedback');
+        if(score === 4) { fb.textContent = "Perfect Real Estate Knowledge!"; fb.className = "feedback correct"; }
+        else { fb.textContent = `${score}/4. Check your notes!`; fb.className = "feedback incorrect"; }
+    }
+
+    // Warm-up 2: Crazy Architect
+    const residents = ["An Elderly Couple", "5 Rowdy College Students", "A Tech Billionaire", "A Family with 3 Dogs", "A Professional Musician"];
+    const materials = ["Bamboo", "Recycled Shipping Containers", "Solid Glass", "Cardboard & Plastic", "Exposed Brick & Steel"];
+    const styles = ["A 200 sq-ft Micro-Unit", "A Half-House", "An Underground Bunker", "A Floating Houseboat", "A Penthouse Loft"];
+    const features = ["An Indoor Slide", "A Rooftop Helipad", "A Built-in Movie Theater", "A Secret Trapdoor", "No Windows"];
+
+    function spinArchitect() {
+        document.getElementById('slot-resident').textContent = residents[Math.floor(Math.random() * residents.length)];
+        document.getElementById('slot-material').textContent = materials[Math.floor(Math.random() * materials.length)];
+        document.getElementById('slot-style').textContent = styles[Math.floor(Math.random() * styles.length)];
+        document.getElementById('slot-feature').textContent = features[Math.floor(Math.random() * features.length)];
+    }
+
+    // Grammar: 20 Questions Generation
+    const grammarQuestions = [
+        { q: "1. Look at those dark clouds! It ___ rain.", opts: ["will", "is going to", "rains"], ans: "is going to" },
+        { q: "2. The train to Bogota ___ at 6:00 AM tomorrow.", opts: ["is leaving", "will leave", "leaves"], ans: "leaves" },
+        { q: "3. I promise I ___ pay you back next week.", opts: ["will", "am going to", "am paying"], ans: "will" },
+        { q: "4. We ___ the new landlord at 3 PM today.", opts: ["will meet", "are meeting", "meet"], ans: "are meeting" },
+        { q: "5. Next year, I ___ study architecture. That's my plan.", opts: ["will", "am going to", "am studying"], ans: "am going to" },
+        { q: "6. I think houses in the future ___ be much smaller.", opts: ["are going to", "are being", "will"], ans: "will" },
+        { q: "7. The English class ___ exactly at 8:00 PM.", opts: ["starts", "is starting", "will start"], ans: "starts" },
+        { q: "8. I bought the tickets! We ___ to New York next month.", opts: ["fly", "will fly", "are flying"], ans: "are flying" },
+        { q: "9. 'The phone is ringing!' - 'I ___ get it!'", opts: ["will", "am going to", "get"], ans: "will" },
+        { q: "10. She ___ rent that apartment because it's too expensive.", opts: ["isn't going to", "won't to", "doesn't"], ans: "isn't going to" },
+        { q: "11. Tomorrow ___ be Wednesday.", opts: ["is going to", "will", "is"], ans: "will" }, // Inevitable fact
+        { q: "12. What time ___ your flight arrive?", opts: ["will", "is", "does"], ans: "does" },
+        { q: "13. Watch out! You ___ drop those glasses!", opts: ["will", "are going to", "drop"], ans: "are going to" },
+        { q: "14. We ___ a dinner party this Friday. Do you want to come?", opts: ["will have", "have", "are having"], ans: "are having" },
+        { q: "15. I haven't decided yet. Maybe I ___ buy a car.", opts: ["will", "am going to", "buy"], ans: "will" },
+        { q: "16. My lease ___ on December 31st.", opts: ["expires", "will expire", "is expiring"], ans: "expires" },
+        { q: "17. 'I am cold.' - 'I ___ close the window.'", opts: ["am going to", "will", "am closing"], ans: "will" },
+        { q: "18. They ___ build a new hospital here next year.", opts: ["are going to", "will to", "building"], ans: "are going to" },
+        { q: "19. Are you ___ sign the contract tomorrow?", opts: ["will", "going to", "signing"], ans: "going to" },
+        { q: "20. The sun ___ at 6:15 AM tomorrow morning.", opts: ["will rise", "rises", "is rising"], ans: "rises" }
+    ];
+
+    const grammarContainer = document.getElementById('grammar-container');
+    grammarQuestions.forEach((item, index) => {
+        let optionsHTML = `<option value="">--choose--</option>`;
+        item.opts.forEach(opt => optionsHTML += `<option value="${opt}">${opt}</option>`);
+        grammarContainer.innerHTML += `
+            <div class="quiz-item">
+                <span>${item.q}</span>
+                <select class="select-input" id="gq${index}">${optionsHTML}</select>
+            </div>
+        `;
+    });
+
+    function checkGrammar() {
+        let score = 0;
+        grammarQuestions.forEach((item, index) => {
+            const select = document.getElementById(`gq${index}`);
+            if(select.value === item.ans) {
+                score++;
+                select.style.borderColor = "var(--color-success)";
+            } else {
+                select.style.borderColor = "var(--color-error)";
+            }
+        });
+        const fb = document.getElementById('grammar-feedback');
+        fb.textContent = `Score: ${score} / 20`;
+        fb.className = score === 20 ? "feedback correct" : "feedback incorrect";
+    }
+
+    function checkDialogue() {
+        const answers = { d1: "does", d2: "comes", d3: "am going to", d4: "is going to", d5: "will take", d6: "are we meeting", d7: "think", d8: "will be", d9: "are going to", d10: "will answer" };
+        let score = 0;
+        for(let key in answers) {
+            if(document.getElementById(key).value === answers[key]) score++;
+        }
+        const fb = document.getElementById('dialogue-feedback');
+        fb.textContent = `Score: ${score} / 10`;
+        fb.className = score === 10 ? "feedback correct" : "feedback incorrect";
+    }
+
+    // Downsizing Logic
+    const downsizeItems = ["King Size Bed", "65-inch TV", "Espresso Machine", "Desktop Computer", "Bicycle", "Acoustic Guitar", "Dining Table (6 seats)", "Full Wardrobe", "Bookshelf", "Sofa", "Mini-Fridge", "Microwave", "Yoga Mat", "Pet Cat", "10 Pairs of Shoes", "Air Fryer", "Ironing Board", "Vacuum Cleaner", "Record Player", "Gaming Console"];
+    const downsizeContainer = document.getElementById('downsize-container');
+    const counter = document.getElementById('downsize-counter');
+    let selectedItems = 0;
+
+    downsizeItems.forEach((item, index) => {
+        downsizeContainer.innerHTML += `
+            <label class="downsize-item">
+                <input type="checkbox" onchange="handleDownsize(this)"> ${item}
+            </label>
+        `;
+    });
+
+    function handleDownsize(cb) {
+        if(cb.checked) {
+            if(selectedItems >= 5) {
+                cb.checked = false;
+                alert("You can only choose 5 items! You live in a micro-unit now!");
+                return;
+            }
+            selectedItems++;
+        } else {
+            selectedItems--;
+        }
+        counter.textContent = `Items selected: ${selectedItems} / 5`;
+    }
+</script>
+
+</body>
+</html>
